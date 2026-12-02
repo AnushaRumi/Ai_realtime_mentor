@@ -1,3 +1,4 @@
+
 from services.config.workout_config import PROMPT
 
 
@@ -20,7 +21,7 @@ class LLMCoach:
         ]
 
         response = self.client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=messages,
             temperature=0.4,
         )
@@ -29,5 +30,6 @@ class LLMCoach:
         self.history.append({"role": "assistant", "content": text})
 
         return text
+
     
     
